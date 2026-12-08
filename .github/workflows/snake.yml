@@ -1,31 +1,51 @@
-name: Generate Snake Animation
+name: Generate Contribution Graph
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # runs once a day
-  workflow_dispatch:        # lets you trigger it manually too
-  push:
-    branches:
-      - main
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-graph
+  cancel-in-progress: false
 
 jobs:
   generate:
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
-    steps:
-      - name: Generate snake animation
-        uses: Platane/snk@v3
-        with:
-          github_user_name: aadarshmunnanita27
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Push output to output branch
-        uses: crazy-max/ghaction-github-pages@v4
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Generate Contribution Graph
+        uses: dturovskiy/deus-commit-chart@v1.5.3
         with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          username: aadarshmunnanita27
+          token: ${{ github.token }}
+          default-days: "30"
+          ranges: "30,90,365"
+          theme: github-compact
+          layout: spacious
+          output-dir: activity-dist
+
+      - name: Save Contribution Graph
+        run: |
+          mkdir -p assets
+          cp activity-dist/activity-30d.svg assets/activity-30d.svg
+
+      - name: Commit Updated Graph
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/activity-30d.svg
+
+          if git diff --cached --quiet; then
+            echo "No changes to contribution graph"
+          else
+            git commit -m "Update contribution graph [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
