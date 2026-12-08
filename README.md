@@ -16,7 +16,6 @@
 [![GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-2F8D46?style=for-the-badge&logo=geeksforgeeks&logoColor=white)](https://www.geeksforgeeks.org/profile/aadarshmunna27)
 
 ![Profile Views](https://komarev.com/ghpvc/?username=aadarshmunnanita27&label=Profile%20Views&color=0891b2&style=flat)
-![CGPA](https://img.shields.io/badge/CGPA-9.31%2F10-success)
 ![Graduation](https://img.shields.io/badge/Graduation-2027-blue)
 ![Availability](https://img.shields.io/badge/Open%20to-Work-brightgreen)
 
@@ -29,7 +28,6 @@
 I am a final-year Computer Science and Engineering undergraduate at **National Institute of Technology, Agartala**, passionate about building reliable backend systems, full-stack applications, and AI-powered solutions.
 
 - 🎓 B.Tech in Computer Science and Engineering, NIT Agartala.
-- 📊 CGPA: **9.31/10**.
 - 💼 Former Software Development Intern at National Informatics Centre (NIC).
 - 💻 Interested in Java Backend, Spring Boot, MERN Stack and Python development.
 - 🤖 Exploring Machine Learning, Generative AI, Large Language Models and RAG.
@@ -220,7 +218,6 @@ This is a learning project and does not process real payments.
 | LeetCode | 475+ Problems Solved |
 | LeetCode Contest | Peak Rating: 1572 |
 | GeeksforGeeks | 50+ Problems Solved |
-| Academic Performance | 9.31 CGPA |
 
 ---
 
