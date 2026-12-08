@@ -1,51 +1,153 @@
 name: Generate Contribution Graph
 
 on:
-  schedule:
-    - cron: "0 3 * * *"
   workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/snake.yml"
 
 permissions:
   contents: write
-
-concurrency:
-  group: contribution-graph
-  cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v5
 
-      - name: Generate Contribution Graph
-        uses: dturovskiy/deus-commit-chart@v1.5.3
-        with:
-          username: aadarshmunnanita27
-          token: ${{ github.token }}
-          default-days: "30"
-          ranges: "30,90,365"
-          theme: github-compact
-          layout: spacious
-          output-dir: activity-dist
-
-      - name: Save Contribution Graph
+      - name: Generate activity graph
         run: |
           mkdir -p assets
-          cp activity-dist/activity-30d.svg assets/activity-30d.svg
 
-      - name: Commit Updated Graph
+          python3 <<'PY'
+          import urllib.request
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          username = "aadarshmunnanita27"
+
+          url = f"https://github.com/users/{username}/contributions"
+
+          request = urllib.request.Request(
+              url,
+              headers={"User-Agent": "Mozilla/5.0"}
+          )
+
+          with urllib.request.urlopen(request, timeout=60) as response:
+              html = response.read().decode("utf-8")
+
+          class CalendarParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.dates = {}
+                  self.counts = {}
+                  self.active = None
+                  self.buffer = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+
+                  if tag == "td" and "data-date" in attrs:
+                      if "id" in attrs:
+                          self.dates[attrs["id"]] = attrs["data-date"]
+
+                  if tag == "tool-tip":
+                      self.active = attrs.get("for")
+                      self.buffer = []
+
+              def handle_data(self, data):
+                  if self.active:
+                      self.buffer.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == "tool-tip" and self.active:
+                      text = "".join(self.buffer).strip()
+                      match = re.search(r"([\d,]+)\s+contribution", text)
+
+                      if match:
+                          self.counts[self.active] = int(
+                              match.group(1).replace(",", "")
+                          )
+                      elif "no contributions" in text.lower():
+                          self.counts[self.active] = 0
+
+                      self.active = None
+
+          parser = CalendarParser()
+          parser.feed(html)
+
+          days = sorted(
+              (day, parser.counts[key])
+              for key, day in parser.dates.items()
+              if key in parser.counts
+          )[-30:]
+
+          if len(days) != 30:
+              raise RuntimeError("Could not read 30 contribution days")
+
+          total = sum(count for _, count in days)
+          peak = max(1, max(count for _, count in days))
+
+          svg = [
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 265">',
+              '<rect width="960" height="265" rx="12" fill="#1a1b26"/>',
+              '<g font-family="Arial,sans-serif" fill="#c0caf5">',
+              '<text x="28" y="32" font-size="20" font-weight="bold" fill="#7dcfff">GitHub Contribution Activity</text>',
+              f'<text x="28" y="55" font-size="13">Last 30 days | {total} contributions</text>'
+          ]
+
+          for y in (78, 123, 168, 214):
+              svg.append(
+                  f'<path d="M28 {y}H932" stroke="#35374b"/>'
+              )
+
+          for i, (day, count) in enumerate(days):
+              x = 34 + i * 30
+              height = round(130 * count / peak, 1)
+
+              if count:
+                  svg.append(
+                      f'<rect x="{x}" y="{214-height}" '
+                      f'width="20" height="{height}" rx="3" '
+                      f'fill="#2ac3de">'
+                      f'<title>{day}: {count} contributions</title>'
+                      f'</rect>'
+                  )
+
+              if i % 5 == 0 or i == 29:
+                  svg.append(
+                      f'<text x="{x+10}" y="239" font-size="11" '
+                      f'text-anchor="middle">{day[5:]}</text>'
+                  )
+
+          svg.extend(["</g>", "</svg>"])
+
+          Path("assets/activity-30d.svg").write_text(
+              "\n".join(svg),
+              encoding="utf-8"
+          )
+
+          print("Contribution graph generated successfully")
+          PY
+
+      - name: Save graph to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add assets/activity-30d.svg
 
           if git diff --cached --quiet; then
-            echo "No changes to contribution graph"
+            echo "No changes required"
           else
-            git commit -m "Update contribution graph [skip ci]"
+            git commit -m "Update contribution activity graph"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
