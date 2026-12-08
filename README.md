@@ -29,8 +29,9 @@ I am a final-year Computer Science and Engineering undergraduate at **National I
 
 - 🎓 B.Tech in Computer Science and Engineering, NIT Agartala.
 - 💼 Former Software Development Intern at National Informatics Centre (NIC).
-- 💻 Interested in Java Backend, Spring Boot, MERN Stack and Python development.
-- 🤖 Exploring Machine Learning, Generative AI, Large Language Models and RAG.
+- 💻 Interested in Java Backend, Spring Boot and MERN Stack development.
+- 🐍 Exploring Python for Artificial Intelligence and Machine Learning.
+- 🤖 Passionate about Generative AI, Large Language Models and RAG.
 - 🧩 Solved **475+ problems on LeetCode**.
 - 🏆 Solved **50+ problems on GeeksforGeeks**.
 - 📚 Currently learning System Design and scalable backend architecture.
@@ -41,6 +42,7 @@ I am a final-year Computer Science and Engineering undergraduate at **National I
 ## 💼 Professional Experience
 
 ### National Informatics Centre (NIC), Agartala
+
 **Software Development Intern**
 
 - Contributed to the development of the Java backend for a team-based DBT Scheme Chatbot.
@@ -62,10 +64,10 @@ Java • Python • C++ • C • JavaScript • TypeScript • SQL
 ### Backend Development
 
 <p>
-<img src="https://skillicons.dev/icons?i=spring,nodejs,express,fastapi,maven&theme=dark" />
+<img src="https://skillicons.dev/icons?i=spring,nodejs,express,maven&theme=dark" />
 </p>
 
-Spring Boot • Spring MVC • Node.js • Express.js • FastAPI • REST APIs • JDBC • JWT • Maven
+Spring Boot • Spring MVC • Node.js • Express.js • REST APIs • JDBC • JWT • Maven
 
 ### Frontend Development
 
@@ -83,7 +85,7 @@ React.js • HTML5 • CSS3 • Tailwind CSS • Bootstrap • Redux • Vite �
 
 MySQL • PostgreSQL • MongoDB • MongoDB Atlas • Firebase • Mongoose • PostGIS
 
-### Artificial Intelligence & Generative AI
+### Artificial Intelligence, Machine Learning & Generative AI
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-FF6F00?style=for-the-badge)
@@ -91,8 +93,9 @@ MySQL • PostgreSQL • MongoDB • MongoDB Atlas • Firebase • Mongoose •
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![LLM](https://img.shields.io/badge/Large%20Language%20Models-008080?style=for-the-badge)
 ![RAG](https://img.shields.io/badge/RAG-0E7490?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 
-LLM Integration • Retrieval-Augmented Generation • Prompt Engineering • Conversational AI • Google Gemini API
+Python • LLM Integration • Retrieval-Augmented Generation • Prompt Engineering • Conversational AI • Google Gemini API • FastAPI for AI Applications
 
 **Currently Learning:** Machine Learning, Embeddings and Spring AI.
 
@@ -216,7 +219,6 @@ This is a learning project and does not process real payments.
 | Platform | Achievement |
 |---|---|
 | LeetCode | 475+ Problems Solved |
-| LeetCode Contest | Peak Rating: 1572 |
 | GeeksforGeeks | 50+ Problems Solved |
 
 ---
@@ -225,25 +227,47 @@ This is a learning project and does not process real payments.
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=aadarshmunnanita27&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true" width="48%" />
+<a href="https://github.com/aadarshmunnanita27">
+<img height="180" src="https://github-stats-extended.vercel.app/api?username=aadarshmunnanita27&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true" alt="Aadarsh's GitHub Statistics" />
+</a>
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=aadarshmunnanita27&layout=compact&theme=tokyonight&hide_border=true" width="42%" />
+<a href="https://github.com/aadarshmunnanita27?tab=repositories">
+<img height="180" src="https://github-stats-extended.vercel.app/api/top-langs/?username=aadarshmunnanita27&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Most Used Programming Languages" />
+</a>
+
+<br/>
+
+[![Public Repositories](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=0891b2&label=Public%20Repositories&query=public_repos&url=https%3A%2F%2Fapi.github.com%2Fusers%2Faadarshmunnanita27&logo=github)](https://github.com/aadarshmunnanita27?tab=repositories)
+
+[![GitHub Followers](https://img.shields.io/github/followers/aadarshmunnanita27?style=for-the-badge&logo=github&color=0891b2)](https://github.com/aadarshmunnanita27?tab=followers)
 
 </div>
+
+---
 
 ## 🔥 GitHub Contribution Streak
 
 <div align="center">
 
-<img src="https://streak-stats.demolab.com?user=aadarshmunnanita27&theme=tokyonight&hide_border=true" width="75%" />
+<a href="https://github.com/aadarshmunnanita27">
+<img src="https://streak-stats.demolab.com?user=aadarshmunnanita27&theme=tokyonight&hide_border=true" alt="GitHub Contribution Streak" width="75%" />
+</a>
 
 </div>
+
+---
 
 ## 📈 Contribution Activity Graph
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=aadarshmunnanita27&theme=tokyo-night&hide_border=true&area=true" width="100%" />
+<a href="https://github.com/aadarshmunnanita27#contribution-activity">
+<img src="https://raw.githubusercontent.com/aadarshmunnanita27/aadarshmunnanita27/main/assets/activity-30d.svg" alt="GitHub Contribution Activity Graph" width="100%" />
+</a>
+
+<br/>
+
+[![Contribution Activity](https://img.shields.io/badge/View%20Contribution%20Activity-0E7490?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aadarshmunnanita27#contribution-activity)
 
 </div>
 
@@ -254,8 +278,8 @@ This is a learning project and does not process real payments.
 - Software Development Engineering
 - Java & Spring Boot Backend Development
 - MERN Stack Full Stack Development
-- Python Backend Development
 - Artificial Intelligence & Machine Learning
+- Python for AI/ML Applications
 - Generative AI, LLMs and RAG
 - System Design and Scalable Applications
 - Data Structures and Algorithms
